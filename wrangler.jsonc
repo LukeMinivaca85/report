@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lukintosh-speakup",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-08-08",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "speakup.lukintosh.com",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "APP_URL": "https://speakup.lukintosh.com"
+  }
+}

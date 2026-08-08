@@ -1,0 +1,11 @@
+.next
+node_modules
+.env
+.env.local
+.env.*.local
+.wrangler
+.open-next
+dist
+coverage
+playwright-report
+test-results
