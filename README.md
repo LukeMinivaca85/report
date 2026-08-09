@@ -25,6 +25,8 @@ VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 ```
 
+For local Vite development, copy `.env.example` to `.env` and fill only the two `VITE_` values. These are browser-visible and must never include the service role key.
+
 Cloudflare Worker secrets:
 
 ```bash
@@ -36,6 +38,8 @@ wrangler secret put ALLOWED_ORIGIN
 ```
 
 Use `ALLOWED_ORIGIN=https://speakup.lukintosh.com` in production.
+
+For local Worker development, copy `.dev.vars.example` to `.dev.vars`. Do not commit `.env` or `.dev.vars`.
 
 ## Supabase setup
 
@@ -92,6 +96,12 @@ Set secrets first, then deploy:
 
 ```bash
 npm run deploy
+```
+
+Or use the guarded deploy helper:
+
+```bash
+bash scripts/deploy-cloudflare.sh
 ```
 
 `wrangler.jsonc` is configured for the custom domain `speakup.lukintosh.com`. The domain must exist in the Cloudflare account and DNS must be delegated/configured for Cloudflare to attach the route.
