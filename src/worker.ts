@@ -239,18 +239,25 @@ app.all("/api/*", () => json({ error: "Not found." }, { status: 404 }));
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) return app.fetch(request, env, ctx);
+    if (url.pathname.startsWith("/api/")) return withSecurityHeaders(await app.fetch(request, env, ctx), url.pathname);
     const response = await env.ASSETS.fetch(request);
-    if (response.status !== 404) return withSecurityHeaders(response);
-    return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL("/", request.url), request)));
+    if (response.status !== 404) return withSecurityHeaders(response, url.pathname);
+    return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL("/", request.url), request)), url.pathname);
   }
 };
 
-function withSecurityHeaders(response: Response) {
+function withSecurityHeaders(response: Response, pathname = "/") {
   const next = new Response(response.body, response);
   for (const [key, value] of Object.entries(securityHeaders)) next.headers.set(key, value);
+  if (shouldNoIndex(pathname)) {
+    next.headers.set("x-robots-tag", "noindex, nofollow");
+  }
   if (next.headers.get("content-type")?.includes("text/html")) {
     next.headers.set("cache-control", "no-store");
   }
   return next;
+}
+
+function shouldNoIndex(pathname: string) {
+  return ["/api", "/admin", "/report", "/track", "/case"].some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
