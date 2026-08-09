@@ -42,12 +42,57 @@ export function Privacy() {
 }
 
 export function HowItWorks() {
+  const steps = [
+    {
+      title: "1. You tell us what happened",
+      body: "Choose one or more categories, decide whether to stay anonymous, and describe the concern in your own words. You can add evidence, but you should never put yourself at risk to get it."
+    },
+    {
+      title: "2. You receive private access details",
+      body: "After submitting, you get a random Case ID and a separate access key. Save both. The access key is not stored in plain text, and it is the only way to return to an anonymous report."
+    },
+    {
+      title: "3. A human team reviews risk first",
+      body: "Reports are reviewed for immediate safety concerns, safeguarding needs, possible retaliation risk, and whether protective measures may be needed. Child safety concerns are automatically marked critical for urgent human review."
+    },
+    {
+      title: "4. Evidence and context are preserved",
+      body: "The team keeps report messages, uploaded files, status changes, internal notes, and audit history separated. Internal notes are never shown to the reporter."
+    },
+    {
+      title: "5. The matter is investigated fairly",
+      body: "A report is an allegation, not a determination of guilt. The process is designed to take concerns seriously while preserving confidentiality, dignity, and due process for everyone involved."
+    },
+    {
+      title: "6. You can check progress and reply",
+      body: "Use Track my report to see status updates and respond to questions from the investigation team without revealing your identity if you reported anonymously."
+    }
+  ];
+
   return (
     <PageShell>
-      <RouteTitle subtitle="Report -> Risk assessment -> Protective measures when necessary -> Evidence preservation -> Investigation -> Findings -> Appropriate action.">
+      <RouteTitle subtitle="A simple, private process for raising concerns and following what happens next.">
         How it works
       </RouteTitle>
-      <Card><p>The form is designed for people under stress: choose categories, decide whether to identify yourself, explain what happened, add optional evidence, review, and save your Case ID and access key.</p></Card>
+      <Card>
+        <p className="text-lg leading-8">
+          Lukintosh SpeakUp is designed for moments when something feels wrong and you need a safe place to say it. You do not need perfect wording, a complete timeline, or proof before submitting a concern.
+        </p>
+      </Card>
+      <div className="grid gap-4 md:grid-cols-2">
+        {steps.map((step) => (
+          <Card key={step.title} className="shadow-none">
+            <h2 className="text-xl font-semibold">{step.title}</h2>
+            <p className="mt-3 leading-7 text-muted-foreground">{step.body}</p>
+          </Card>
+        ))}
+      </div>
+      <Card className="border-accent shadow-none">
+        <h2 className="text-xl font-semibold">What SpeakUp is not</h2>
+        <p className="mt-3 leading-7 text-muted-foreground">
+          SpeakUp is not an emergency service, a public authority, or an automatic judgment system. If someone is in immediate danger, contact local emergency services or trusted local support first.
+        </p>
+      </Card>
     </PageShell>
   );
 }
