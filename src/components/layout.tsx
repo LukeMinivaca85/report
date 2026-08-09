@@ -26,7 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link href="/how-it-works">How it works</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/anti-retaliation">Anti-retaliation</Link>
-            <a href="tel:911">Emergency help</a>
+            <Link href="/emergency-help">Emergency help</Link>
             <a href="https://lukintosh.com" rel="noreferrer">Lukintosh</a>
           </div>
         </div>

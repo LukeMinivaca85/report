@@ -60,3 +60,21 @@ export function AntiRetaliation() {
     </PageShell>
   );
 }
+
+export function EmergencyHelp() {
+  return (
+    <PageShell>
+      <RouteTitle subtitle="Lukintosh SpeakUp is not an emergency service.">
+        Emergency help
+      </RouteTitle>
+      <Card>
+        <p>
+          If you are in immediate danger, contact the emergency number, medical services, police, fire service, safeguarding authority, or trusted local support available where you are.
+        </p>
+        <p className="mt-3 text-muted-foreground">
+          If calling is unsafe, move to a safer place if possible and contact someone nearby who can help. You can still submit a SpeakUp report after immediate safety needs are addressed.
+        </p>
+      </Card>
+    </PageShell>
+  );
+}
