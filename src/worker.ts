@@ -249,5 +249,8 @@ export default {
 function withSecurityHeaders(response: Response) {
   const next = new Response(response.body, response);
   for (const [key, value] of Object.entries(securityHeaders)) next.headers.set(key, value);
+  if (next.headers.get("content-type")?.includes("text/html")) {
+    next.headers.set("cache-control", "no-store");
+  }
   return next;
 }
