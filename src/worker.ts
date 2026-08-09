@@ -5,6 +5,7 @@ import { clientIp, enforceOrigin, generateAccessKey, generateCaseId, hashAccessK
 import { getAuthorizedAdmin, serviceSupabase } from "@/server/supabase";
 
 const app = new Hono<{ Bindings: Env }>();
+const deployVersion = "2026-08-09-indexing-fix";
 const securityHeaders = {
   "x-dns-prefetch-control": "off",
   "x-frame-options": "DENY",
@@ -249,6 +250,7 @@ export default {
 function withSecurityHeaders(response: Response, pathname = "/") {
   const next = new Response(response.body, response);
   for (const [key, value] of Object.entries(securityHeaders)) next.headers.set(key, value);
+  next.headers.set("x-lukintosh-speakup-version", deployVersion);
   if (shouldNoIndex(pathname)) {
     next.headers.set("x-robots-tag", "noindex, nofollow");
   }
